@@ -2,7 +2,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import userModel from '../models/userModel.js';
 import transporter from '../config/nodemailer.js';
-import { EMAIL_VERIFY_TEMPLATE } from '../config/emailTemplates.js';
+import { EMAIL_VERIFY_TEMPLATE, PASSWORD_RESET_TEMPLATE } from '../config/emailTemplates.js';
 
 export const register = async (req, res) => {
     const { name, email, password } = req.body;
@@ -155,6 +155,10 @@ export const sendVerifyOtp = async (req, res) => {
         const { userId } = req.body;
         const user = await userModel.findById(userId);
 
+        if (!user) {
+            return res.json({ success: false, message: "User not found" });
+        }
+
         if (user.isAccountVerified) {
             return res.json({ success: false, message: "Account is already verified" });
         }
@@ -164,7 +168,7 @@ export const sendVerifyOtp = async (req, res) => {
 
 
         user.verifyOtp = otp;
-        user.verifyOtpExpireAt = Date.now() + 24 * 60 * 1000; //24 hours
+        user.verifyOtpExpireAt = Date.now() + 24 * 60 * 60 * 1000; // 24 hours
 
         await user.save();
 
@@ -202,12 +206,12 @@ export const verifyEmail = async (req, res) => {
 
         const user = await userModel.findById(userId);
 
-        if (user.isAccountVerified) {
-            return res.json({ success: false, message: "Account is already verified" });
-        }
-
         if (!user) {
             return res.json({ success: false, message: "Invalid user" });
+        }
+
+        if (user.isAccountVerified) {
+            return res.json({ success: false, message: "Account is already verified" });
         }
 
         if (user.verifyOtp === '' || user.verifyOtp !== otp) {
