@@ -8,7 +8,7 @@ import { toast } from 'react-toastify';
 export const Login = () => {
 
   const navigate = useNavigate();
-  const { backendUrl, setIsLoggedin, setUserData, getUserData } = useContext(AppContent);
+  const { backendUrl, setIsLoggedin, setUserData } = useContext(AppContent);
 
   const [state, setState] = useState('Sign Up');
   const [name, setName] = useState('');

@@ -17,7 +17,7 @@ const allowedOrigins = process.env.CORS_ORIGIN
 
 app.use(cors({
     origin: (origin, callback) => {
-        if (!origin || origin.includes('onrender.com') || origin.includes('localhost')) {
+        if (!origin || allowedOrigins.includes(origin) || origin.includes('onrender.com') || origin.includes('localhost')) {
             callback(null, true);
         } else {
             console.error(`❌ CORS BLOCKED: Origin "${origin}" not in allowed list`);
