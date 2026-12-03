@@ -24,7 +24,7 @@ describe('Auth Tests', () => {
         sinon.stub(bcrypt, 'hash');
         sinon.stub(bcrypt, 'compare');
         sinon.stub(jwt, 'sign');
-        sinon.stub(transporter, 'sendMail');
+        sinon.stub(transporter, 'sendMail').resolves(true);
     });
 
     afterEach(() => {

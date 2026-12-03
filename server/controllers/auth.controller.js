@@ -98,7 +98,7 @@ export const login = async (req, res) => {
         const isMatch = await bcrypt.compare(password, user.password);
 
         if (!isMatch) {
-            return res.json({ success: false, message: "Invalidpassword" });
+            return res.json({ success: false, message: "Invalid password" });
         }
 
         const token = jwt.sign({ id: user._id, appId: user.appId, role: user.role },

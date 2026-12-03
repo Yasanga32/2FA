@@ -55,7 +55,7 @@ describe('Auth API Endpoints', () => {
 
             expect(res.statusCode).toBe(200);
             expect(res.body.success).toBe(false);
-            expect(res.body.message).toBe('User with this email already exists');
+            expect(res.body.message).toBe('User already exists in this application');
         });
 
         it('should fail validation if missing fields', async () => {
@@ -109,7 +109,7 @@ describe('Auth API Endpoints', () => {
 
             expect(res.statusCode).toBe(200);
             expect(res.body.success).toBe(false);
-            expect(res.body.message).toBe('Invalid email');
+            expect(res.body.message).toBe('Invalid email or appId');
         });
 
         it('should fail login if password incorrect', async () => {
@@ -129,7 +129,7 @@ describe('Auth API Endpoints', () => {
 
             expect(res.statusCode).toBe(200);
             expect(res.body.success).toBe(false);
-            expect(res.body.message).toBe('Invalidpassword');
+            expect(res.body.message).toBe('Invalid password');
         });
     });
 
