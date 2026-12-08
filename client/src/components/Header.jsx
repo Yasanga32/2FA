@@ -9,9 +9,9 @@ export default function Header() {
   return (
     <div className='flex flex-col items-center mt-20 px-4 text-center'>
       <div className="relative mb-6">
-        <img src={assets.header_img} alt="" className='w-40 h-40 rounded-full shadow-2xl animate-float border-4 border-white' />
+        <img src={assets.header_img} alt="Header illustration" className='w-40 h-40 rounded-full shadow-2xl animate-float border-4 border-white' />
         <div className="absolute -bottom-2 -right-2 bg-white p-2 rounded-full shadow-lg">
-          <img src={assets.hand_wave} alt="" className='w-8 aspect-square' />
+          <img src={assets.hand_wave} alt="Waving hand" className='w-8 aspect-square' />
         </div>
       </div>
 
