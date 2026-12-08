@@ -19,9 +19,6 @@ export const Login = () => {
   const onSubmitHandler = async (e) => {
     e.preventDefault();
 
-    /* ---------------- DEBUG: backendUrl ---------------- */
-    console.log('DEBUG → backendUrl:', backendUrl);
-
     if (!backendUrl) {
       toast.error('Backend URL is missing');
       console.error('❌ backendUrl is undefined. Check .env file');
@@ -38,8 +35,6 @@ export const Login = () => {
         const { data } = await axios.post(backendUrl + '/api/auth/register'
           , { name, email, password })
 
-        console.log('DEBUG → Signup Response:', data);
-
         if (data.success) {
           setIsLoggedin(true)
           setUserData(data.userData)
@@ -52,8 +47,6 @@ export const Login = () => {
       } else {
         const { data } = await axios.post(backendUrl + '/api/auth/login',
           { email, password })
-
-        console.log('DEBUG → Login Response:', data);
 
         if (data.success) {
           setIsLoggedin(true)
