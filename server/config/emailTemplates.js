@@ -139,7 +139,7 @@ export const PASSWORD_RESET_TEMPLATE = `
               </p>
 
               <p class="footer-text">
-                — The Team
+                — Lanka Auth Team
               </p>
             </td>
           </tr>
