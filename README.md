@@ -82,7 +82,11 @@ Lanka Auth doesn't just stop at passwords. It incorporates a full 2FA lifecycle:
 | `POST` | `/api/auth/login` | Secure JWT token issuance |
 | `POST` | `/api/auth/send-verify-otp` | Request new 24h verification code |
 | `POST` | `/api/auth/verify-account` | Activate user account status |
-| `POST` | `/api/user/data` | Retrieve authenticated profile |
+| `POST` | `/api/auth/logout` | Clear the auth cookie and end the session |
+| `GET` | `/api/auth/is-auth` | Check whether the current session is authenticated |
+| `POST` | `/api/auth/send-reset-otp` | Send a 15-minute password reset OTP |
+| `POST` | `/api/auth/reset-password` | Reset password using the OTP |
+| `GET` | `/api/user/data` | Retrieve authenticated profile |
 
 ---
 
