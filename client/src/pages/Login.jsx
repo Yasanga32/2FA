@@ -83,7 +83,7 @@ export const Login = () => {
       <img
         onClick={() => navigate('/')}
         src={assets.logo}
-        alt=""
+        alt="Lanka Auth logo"
         className="absolute left-5 sm:left-20 top-5 w-28 sm:w-32 cursor-pointer"
       />
 
@@ -104,7 +104,7 @@ export const Login = () => {
           {state === 'Sign Up' && (
             <div className="mb-4 flex items-center gap-3 w-full px-5 py-2.5
             rounded-full bg-[#333A5C]">
-              <img src={assets.person_icon} alt="" className="w-5 h-5" />
+              <img src={assets.person_icon} alt="Person icon" className="w-5 h-5" />
               <input
                 value={name}
                 onChange={e => setName(e.target.value)}
@@ -118,7 +118,7 @@ export const Login = () => {
 
           <div className="mb-4 flex items-center gap-3 w-full px-5 py-2.5
           rounded-full bg-[#333A5C]">
-            <img src={assets.mail_icon} alt="" className="w-5 h-5" />
+            <img src={assets.mail_icon} alt="Mail icon" className="w-5 h-5" />
             <input
               value={email}
               onChange={e => setEmail(e.target.value)}
@@ -131,7 +131,7 @@ export const Login = () => {
 
           <div className="mb-4 flex items-center gap-3 w-full px-5 py-2.5
           rounded-full bg-[#333A5C]">
-            <img src={assets.lock_icon} alt="" className="w-5 h-5" />
+            <img src={assets.lock_icon} alt="Lock icon" className="w-5 h-5" />
             <input
               value={password}
               onChange={e => setPassword(e.target.value)}
