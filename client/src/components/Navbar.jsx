@@ -32,7 +32,7 @@ export default function Navbar() {
     try {
       const { data } = await axios.post(backendUrl + '/api/auth/logout')
       data.success && setIsLoggedin(false)
-      data.success && setUserData(false)
+      data.success && setUserData(null)
       navigate('/')
 
 
@@ -72,7 +72,7 @@ export default function Navbar() {
 
         : <button onClick={() => navigate('/login')} className='flex items-center gap-2 border border-gray-500
         rounded-full px-6 py-2 text-gray-800 hover:bg-gray-100
-        transition-all'>Login <img src={assets.arrow_icon} alt="Arrow icon" /> </button>
+        transition-all cursor-pointer'>Login <img src={assets.arrow_icon} alt="Arrow icon" /> </button>
 
       }
 
