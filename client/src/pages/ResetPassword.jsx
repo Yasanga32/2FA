@@ -12,9 +12,9 @@ export const ResetPassword = () => {
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [newPassword, setNewPassword] = useState('')
-  const [isEmailSent, setIsEmailSent] = useState('')
-  const [otp, setOtp] = useState(0)
-  const [isOtpSubmitted, setIsOtpSubmitted] = useState(null)
+  const [isEmailSent, setIsEmailSent] = useState(false)
+  const [otp, setOtp] = useState('')
+  const [isOtpSubmitted, setIsOtpSubmitted] = useState(false)
 
   const inputRefs = React.useRef([])
 
@@ -85,7 +85,7 @@ export const ResetPassword = () => {
       <img
         onClick={() => navigate('/')}
         src={assets.logo}
-        alt=""
+        alt="Lanka Auth logo"
         className="absolute left-5 sm:left-20 top-5 w-28 sm:w-32 cursor-pointer"
       />
 
@@ -103,7 +103,7 @@ export const ResetPassword = () => {
 
           <div className='mb-4 flex items-center gap-3 w-full px-5
                   py-2.5 rounded-full bg-[#333A5C]'>
-            <img src={assets.mail_icon} alt="" className='w-3 h-3' />
+            <img src={assets.mail_icon} alt="Mail icon" className='w-3 h-3' />
             <input type="email" placeholder='Email id'
               className='bg-transparent outline-none text-white'
               value={email} onChange={e => setEmail(e.target.value)}
@@ -165,7 +165,7 @@ export const ResetPassword = () => {
 
           <div className='mb-4 flex items-center gap-3 w-full px-5
                   py-2.5 rounded-full bg-[#333A5C]'>
-            <img src={assets.lock_icon} alt="" className='w-3 h-3' />
+            <img src={assets.lock_icon} alt="Lock icon" className='w-3 h-3' />
             <input type="password" placeholder='password'
               className='bg-transparent outline-none text-white flex-1'
               value={newPassword} onChange={e => setNewPassword(e.target.value)}
