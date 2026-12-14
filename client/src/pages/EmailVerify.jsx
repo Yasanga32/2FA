@@ -73,7 +73,7 @@ export const EmailVerify = () => {
       <img
         onClick={() => navigate('/')}
         src={assets.logo}
-        alt=""
+        alt="Lanka Auth logo"
         className="absolute left-5 sm:left-20 top-5 w-28 sm:w-32 cursor-pointer"
       />
 
@@ -103,7 +103,7 @@ export const EmailVerify = () => {
         </div>
 
         <button className="w-full py-3 bg-gradient-to-r
-        from-indigo-500 to-indigo-900 text-white rounded-full">
+        from-indigo-500 to-indigo-900 text-white rounded-full cursor-pointer">
           Verify email
         </button>
       </form>
